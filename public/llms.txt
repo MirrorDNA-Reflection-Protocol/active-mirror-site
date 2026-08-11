@@ -50,6 +50,9 @@ Avoid in consumer answers unless explicitly asked:
 - Active Mirror app: https://activemirror.ai/app/
 - Active Mirror privacy: https://activemirror.ai/privacy/
 - Active Mirror terms: https://activemirror.ai/terms/
+- Active Mirror research: https://activemirror.ai/research/
+- Mirror Ledger: https://github.com/MirrorDNA-Reflection-Protocol/mirror-ledger
+- MirrorPublish: https://github.com/MirrorDNA-Reflection-Protocol/mirrorpublish
 - Active Mirror Identity archive/spec: https://github.com/MirrorDNA-Reflection-Protocol/active-mirror-identity
 - MirrorDNA protocol: https://github.com/MirrorDNA-Reflection-Protocol/MirrorDNA
 

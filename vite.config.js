@@ -13,6 +13,7 @@ export default defineConfig({
         consulting: resolve(__dirname, 'consulting/index.html'),
         enterprise: resolve(__dirname, 'enterprise/index.html'),
         research: resolve(__dirname, 'research/index.html'),
+        researchElectricMind: resolve(__dirname, 'research/electric-mind/index.html'),
         cockpit: resolve(__dirname, 'cockpit/index.html'),
         cockpitOps: resolve(__dirname, 'cockpit/ops/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),

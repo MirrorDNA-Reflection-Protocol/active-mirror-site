@@ -61,6 +61,21 @@
       "purpose": "Public terms"
     },
     {
+      "label": "Active Mirror research",
+      "url": "https://activemirror.ai/research/",
+      "purpose": "Canonical research, thesis, preprint and forecast index"
+    },
+    {
+      "label": "Mirror Ledger",
+      "url": "https://github.com/MirrorDNA-Reflection-Protocol/mirror-ledger",
+      "purpose": "Public paper archive, forecast ledger and research drops"
+    },
+    {
+      "label": "MirrorPublish",
+      "url": "https://github.com/MirrorDNA-Reflection-Protocol/mirrorpublish",
+      "purpose": "Open-source approval-gated publication packet and scheduler adapter"
+    },
+    {
       "label": "Active Mirror Identity archive/spec",
       "url": "https://github.com/MirrorDNA-Reflection-Protocol/active-mirror-identity",
       "purpose": "Portable identity archive and compatibility source"
