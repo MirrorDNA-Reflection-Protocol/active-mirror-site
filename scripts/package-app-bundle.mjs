@@ -3,6 +3,8 @@ import { join, resolve } from "node:path";
 
 const source = resolve(process.env.ACTIVE_MIRROR_APP_DIST || "/Users/mirror-pro/repos/activemirror-journey/dist");
 const target = resolve(process.env.ACTIVE_MIRROR_APP_TARGET || "public/app");
+const researchSource = join(source, "research");
+const researchTarget = resolve(process.env.ACTIVE_MIRROR_RESEARCH_TARGET || "research");
 const siteWorkerPath = resolve("site-worker/index.js");
 const forbiddenPackagedPaths = [
   "llms.txt",
@@ -22,6 +24,12 @@ for (const required of ["index.html", "404.html", "service-worker.js", "assets"]
   }
 }
 
+for (const required of ["index.html", "electric-mind/index.html"]) {
+  if (!existsSync(join(researchSource, required))) {
+    throw new Error(`Missing ${join(researchSource, required)}. The canonical product build must generate static research pages.`);
+  }
+}
+
 rmSync(target, { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 
@@ -29,6 +37,9 @@ cpSync(join(source, "index.html"), join(target, "index.html"));
 cpSync(join(source, "404.html"), join(target, "404.html"));
 cpSync(join(source, "service-worker.js"), join(target, "service-worker.js"));
 cpSync(join(source, "assets"), join(target, "assets"), { recursive: true });
+
+rmSync(researchTarget, { recursive: true, force: true });
+cpSync(researchSource, researchTarget, { recursive: true });
 
 for (const forbidden of forbiddenPackagedPaths) {
   const packagedPath = join(target, forbidden);
@@ -43,8 +54,11 @@ function escapeTemplateLiteral(value) {
 
 function writeSiteWorkerAppShell() {
   const appShell = readFileSync(join(target, "index.html"), "utf8");
+  const researchPage = readFileSync(join(researchTarget, "index.html"), "utf8");
   const escapedShell = escapeTemplateLiteral(appShell);
+  const escapedResearchPage = escapeTemplateLiteral(researchPage);
   const workerSource = `const APP_SHELL_HTML = \`${escapedShell}\`;
+const RESEARCH_HTML = \`${escapedResearchPage}\`;
 
 function isAppShellRoute(pathname) {
   if (pathname === "/app" || pathname === "/app/") return true;
@@ -62,8 +76,9 @@ export default {
       return Response.redirect(url.toString(), 308);
     }
 
-    if (isAppShellRoute(url.pathname)) {
-      return new Response(APP_SHELL_HTML, {
+    const isResearchAlias = url.pathname === "/app/research" || url.pathname === "/app/research/";
+    if (isResearchAlias || isAppShellRoute(url.pathname)) {
+      return new Response(isResearchAlias ? RESEARCH_HTML : APP_SHELL_HTML, {
         headers: {
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "no-store, max-age=0, must-revalidate",
@@ -81,4 +96,5 @@ export default {
 writeSiteWorkerAppShell();
 
 console.log(`Packaged Active Mirror app bundle: ${source} -> ${target}`);
+console.log(`Packaged static research pages: ${researchSource} -> ${researchTarget}`);
 console.log(`Regenerated app shell Worker: ${siteWorkerPath}`);
