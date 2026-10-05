@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23334f43'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia' font-size='47' fill='%23f4f7ef'%3Es%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="payments.js" defer></script>
 </head>
 <body class="version-two version-three version-four">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +56,7 @@
     <section class="membership-section wrap" id="membership" aria-labelledby="membership-title">
       <div class="membership-card">
         <div class="membership-intro"><p class="eyebrow">A LITTLE MORE ROOM TO CREATE</p><h2 id="membership-title">Think it through.<br><em>Bring it to life.</em></h2><p>Our entry membership will bring thoughtful conversations and short video creation into one simple plan.</p><span class="membership-badge">Planned membership</span></div>
-        <div class="membership-offer"><p class="membership-price">₹999<span>/ month</span></p><p class="membership-price-note">Working price · to be finalised before launch</p><ul class="membership-inclusions"><li><span aria-hidden="true">↗</span><div><strong>150 text questions</strong><span>Included each month</span></div></li><li><span aria-hidden="true">▷</span><div><strong>2 short videos</strong><span>Included each month · up to 8 seconds each, 720p</span></div></li></ul><a class="button membership-button" href="#connect">Ask about membership <span aria-hidden="true">↗</span></a><p class="membership-disclosure">Preview only. Live AI, video generation and checkout are not connected. Extra video prices will be decided later.</p></div>
+        <div class="membership-offer"><p class="membership-price">₹999<span>/ month</span></p><p class="membership-price-note">Working price · to be finalised before launch</p><ul class="membership-inclusions"><li><span aria-hidden="true">↗</span><div><strong>150 text questions</strong><span>Included each month</span></div></li><li><span aria-hidden="true">▷</span><div><strong>2 short videos</strong><span>Included each month · up to 8 seconds each, 720p</span></div></li></ul><button class="button membership-button" type="button" id="membership-checkout-open">Preview membership <span aria-hidden="true">↗</span></button><p class="membership-disclosure">Test checkout only · no real charge. Live AI and video creation are still in development. Extra video prices will be decided later.</p></div>
       </div>
     </section>
     <section class="trust-section wrap" id="demo-trust" aria-labelledby="trust-title">
@@ -72,5 +73,25 @@
     </div></section>
   </main>
   <footer class="wrap"><a class="wordmark" href="#home"><span class="monogram" aria-hidden="true">s.</span><span>Samantha</span></a><p>A space for curiosity and connection.</p><div class="footer-links"><a href="https://activemirror.ai/" target="_blank" rel="noopener noreferrer">Active Mirror</a><a href="credits.html">Photo credits</a></div></footer>
+
+  <dialog class="checkout-dialog" id="membership-checkout" aria-labelledby="checkout-title" aria-describedby="checkout-description">
+    <div class="checkout-shell">
+      <button class="checkout-close" type="button" id="checkout-close" aria-label="Close membership preview">×</button>
+      <div class="checkout-brand"><span class="host-monogram" aria-hidden="true">s.</span><span class="checkout-test-badge">TEST MODE · NO REAL CHARGE</span></div>
+      <p class="eyebrow">A LITTLE MORE ROOM</p>
+      <h2 id="checkout-title">Make space<br><em>for your next idea.</em></h2>
+      <p id="checkout-description">Preview our entry membership. The price and included features will be finalised before paid launch.</p>
+      <div class="checkout-plan"><div><strong>Samantha Starter</strong><span>30-day test access · one-time test payment</span></div><p>₹999<span>test amount</span></p></div>
+      <ul class="checkout-benefits"><li><span aria-hidden="true">↗</span><div><strong>150 text questions</strong><span>Planned for each membership month</span></div></li><li><span aria-hidden="true">▷</span><div><strong>2 short videos</strong><span>Planned · up to 8 seconds each, 720p</span></div></li></ul>
+      <div class="checkout-notice" id="checkout-notice" role="status" aria-live="polite">Checking test checkout…</div>
+      <form id="checkout-form" class="checkout-form" hidden>
+        <p class="checkout-form-intro">Continue to Razorpay’s secure test checkout. Payment details are entered there.</p>
+        <button type="submit" class="button primary checkout-continue" id="checkout-continue">Continue to Razorpay test checkout <span aria-hidden="true">↗</span></button>
+        <button class="checkout-check" type="button" id="checkout-check" hidden>Check my test payment</button>
+      </form>
+      <p class="checkout-safety">No automatic renewal. Test access is saved securely for this browser. It does not activate live AI or video creation.</p>
+      <a class="quiet-link checkout-contact" href="#connect" id="checkout-contact">A question? Contact Samantha <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
 </body>
 </html>

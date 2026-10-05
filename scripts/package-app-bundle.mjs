@@ -44,7 +44,10 @@ function escapeTemplateLiteral(value) {
 function writeSiteWorkerAppShell() {
   const appShell = readFileSync(join(target, "index.html"), "utf8");
   const escapedShell = escapeTemplateLiteral(appShell);
-  const workerSource = `const APP_SHELL_HTML = \`${escapedShell}\`;
+  const workerSource = `import { handleSamanthaPayments } from './samantha/payments.js';
+export { SamanthaPaymentsLedger } from './samantha/payments.js';
+
+const APP_SHELL_HTML = \`${escapedShell}\`;
 
 function isAppShellRoute(pathname) {
   if (pathname === "/app" || pathname === "/app/") return true;
@@ -65,6 +68,10 @@ export default {
     if (url.pathname === "/samantha") {
       url.pathname = "/samantha/";
       return Response.redirect(url.toString(), 308);
+    }
+
+    if (url.pathname === "/samantha/api/payments" || url.pathname.startsWith("/samantha/api/payments/")) {
+      return handleSamanthaPayments(request, env);
     }
 
     if (isAppShellRoute(url.pathname)) {

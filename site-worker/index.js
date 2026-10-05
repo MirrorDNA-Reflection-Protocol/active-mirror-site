@@ -1,3 +1,6 @@
+import { handleSamanthaPayments } from './samantha/payments.js';
+export { SamanthaPaymentsLedger } from './samantha/payments.js';
+
 const APP_SHELL_HTML = `<!doctype html>
 <html lang="en">
   <head>
@@ -50,6 +53,10 @@ export default {
     if (url.pathname === "/samantha") {
       url.pathname = "/samantha/";
       return Response.redirect(url.toString(), 308);
+    }
+
+    if (url.pathname === "/samantha/api/payments" || url.pathname.startsWith("/samantha/api/payments/")) {
+      return handleSamanthaPayments(request, env);
     }
 
     if (isAppShellRoute(url.pathname)) {
