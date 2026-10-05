@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf2ed">
+  <meta name="description" content="Understand Active Mirror: a personal AI workspace for thinking, writing, ideas and decisions. Explore Samantha’s ten-question sample demo.">
+  <title>Samantha · Meet Active Mirror</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23334f43'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia' font-size='47' fill='%23f4f7ef'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="version-two version-three version-four">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#home" aria-label="Samantha, home"><span class="monogram" aria-hidden="true">s.</span><span>Samantha</span></a>
+    <nav aria-label="Main navigation"><a href="#about">Meet Samantha</a><a href="#connect">Contact</a><a class="nav-contact" href="#try-mirror">Try the demo</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span> ACTIVE MIRROR, WITH SAMANTHA</p>
+        <h1 id="hero-title">Your personal<br><em>AI workspace.</em></h1>
+        <p class="hero-description">Active Mirror is designed to help you think through a decision, shape an idea, and find a useful next step—guided by your goals.</p>
+        <div class="hero-actions"><a class="button primary" href="#try-mirror">Try 10 free questions</a></div>
+        <p class="hero-demo-note">Written examples · No live AI · No card</p>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/landscape.jpg" alt="A misty lake reflecting the blue dawn sky and a quiet forest" width="1000" height="1200" fetchpriority="high">
+        <div class="hero-example"><span class="example-label">A WRITTEN EXAMPLE</span><p class="example-question">“How can I test my idea?”</p><p class="example-next">Start with one person and a small first version. Ask what helped and what was confusing.</p></div>
+      </figure>
+    </section>
+    <section class="use-cases wrap" id="active-mirror" aria-labelledby="use-cases-title">
+      <div class="section-heading"><div><p class="eyebrow">A PLACE TO BEGIN</p><h2 id="use-cases-title">Bring one real thing.</h2></div></div>
+      <div class="use-case-grid">
+        <article class="use-case"><h3>A decision</h3><p>“Which idea should I try first?”</p><div class="case-result">Explore your options and what matters most.</div></article>
+        <article class="use-case"><h3>An idea</h3><p>“I want to start a project.”</p><div class="case-result">Shape a small first version you can test.</div></article>
+        <article class="use-case"><h3>A draft or plan</h3><p>“Help me explain this clearly.”</p><div class="case-result">Organise your thoughts into something useful.</div></article>
+      </div>
+      <p class="use-case-note">These describe Active Mirror’s intended uses. The demo below offers prewritten examples.</p>
+    </section>
+    <section class="chat-section wrap" id="chat-experience" aria-labelledby="chat-title">
+      <div class="chat-intro"><p class="eyebrow">TRY IT AT YOUR PACE</p><h2 id="chat-title">A small start.<br><em>Ten questions.</em></h2><p>Choose a starting point or type a question. Explore a written sample, then decide what to use or ignore.</p><p class="trial-disclosure">Replies are prewritten and selected by keywords. Your questions are not sent to AI. Explore the <a href="#membership">planned membership</a> below.</p></div>
+      <div class="chat-panel" id="try-mirror">
+        <div class="chat-panel-header"><div class="chat-identity"><span class="mirror-avatar" aria-hidden="true">am</span><div><h3>Active Mirror</h3><p>Interactive preview</p></div></div><span class="remaining-chip" id="remaining-chip">10 questions left</span></div>
+        <div class="trial-progress" role="progressbar" aria-label="Free questions used" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="trial-progress"><span id="trial-progress-fill"></span></div>
+        <p class="chat-mode-note">Written example replies · no live AI connection</p>
+        <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation preview" aria-live="polite" aria-relevant="additions text"><div class="chat-message assistant"><span class="message-label">ACTIVE MIRROR · EXAMPLE</span><p>Welcome. Bring one real thing you’d like to move forward. What’s on your mind?</p></div></div>
+        <div class="chat-starters" id="chat-starters" role="group" aria-label="Choose a question to begin"><button type="button" data-starter="Help me think through a decision.">A decision</button><button type="button" data-starter="I have an idea. How can I make a small first version?">An idea</button><button type="button" data-starter="What is Active Mirror?">About Active Mirror</button></div>
+        <form id="chat-form" class="chat-composer"><label class="sr-only" for="chat-input">Your question for the demo</label><textarea id="chat-input" name="question" rows="2" maxlength="1200" placeholder="What’s on your mind?" required></textarea><div class="composer-bottom"><p id="chat-status" role="status">10 free questions · written examples</p><button type="submit" class="button primary" id="chat-send">Ask a question</button></div></form>
+        <aside class="trial-complete" id="trial-complete" aria-labelledby="trial-complete-title" hidden><span class="access-symbol" aria-hidden="true">10 / 10</span><h3 id="trial-complete-title">A little clarity is just the beginning.</h3><p>You’ve used your 10 free sample questions. Our planned membership includes 150 text questions and 2 short videos each month.</p><span class="pricing-soon">Working price: ₹999/month · not yet available</span><a class="button primary" href="#membership">Explore the planned membership</a></aside>
+        <p class="chat-privacy">Demo only. The question counter applies to this browser tab. No payment is taken.</p>
+      </div>
+    </section>
+    <section class="membership-section wrap" id="membership" aria-labelledby="membership-title">
+      <div class="membership-card">
+        <div class="membership-intro"><p class="eyebrow">A LITTLE MORE ROOM TO CREATE</p><h2 id="membership-title">Think it through.<br><em>Bring it to life.</em></h2><p>Our entry membership will bring thoughtful conversations and short video creation into one simple plan.</p><span class="membership-badge">Planned membership</span></div>
+        <div class="membership-offer"><p class="membership-price">₹999<span>/ month</span></p><p class="membership-price-note">Working price · to be finalised before launch</p><ul class="membership-inclusions"><li><span aria-hidden="true">↗</span><div><strong>150 text questions</strong><span>Included each month</span></div></li><li><span aria-hidden="true">▷</span><div><strong>2 short videos</strong><span>Included each month · up to 8 seconds each, 720p</span></div></li></ul><a class="button membership-button" href="#connect">Ask about membership <span aria-hidden="true">↗</span></a><p class="membership-disclosure">Preview only. Live AI, video generation and checkout are not connected. Extra video prices will be decided later.</p></div>
+      </div>
+    </section>
+    <section class="trust-section wrap" id="demo-trust" aria-labelledby="trust-title">
+      <div class="trust-heading"><p class="eyebrow">CLEAR ABOUT WHAT YOU’RE TRYING</p><h2 id="trust-title">Trust starts<br>with <em>clarity.</em></h2><p>You should know what works here before you share a question.</p></div>
+      <div class="trust-points"><article><span class="trust-icon" aria-hidden="true">01</span><div><h3>Examples you can recognise</h3><p>Every reply is labelled as an example. This page has no live AI connection.</p></div></article><article><span class="trust-icon" aria-hidden="true">02</span><div><h3>Simple local storage</h3><p>Chat messages are not saved after reload. When browser storage is available, only the question counter is saved in this tab.</p></div></article><article><span class="trust-icon" aria-hidden="true">03</span><div><h3>No surprise payment</h3><p>Ten sample questions are free. This demo collects no card details and takes no payment.</p></div></article></div>
+    </section>
+    <section class="intro wrap" id="about" aria-labelledby="about-title">
+      <div class="host-identity"><span class="host-monogram" aria-hidden="true">s.</span><p class="eyebrow">MEET YOUR HOST</p></div>
+      <div><h2 id="about-title">Hi, I’m Samantha.<br><em>Your host here.</em></h2><p>I’m the person behind this demo, introducing Active Mirror in plain language. Explore the written examples or email me about your curiosity.</p><p class="source-note">This separate demo introduces the project. You can also <a href="https://activemirror.ai/app/" target="_blank" rel="noopener noreferrer">visit the official Active Mirror app<span class="sr-only"> (opens in a new tab)</span></a> or read its <a href="https://activemirror.ai/llms.txt" target="_blank" rel="noopener noreferrer">official description<span class="sr-only"> (opens in a new tab)</span></a>.</p><a class="quiet-link" href="#connect">Connect with Samantha</a></div>
+    </section>
+    <section class="connect-section" id="connect" aria-labelledby="connect-title"><div class="wrap connect-grid">
+      <div class="connect-copy"><p class="eyebrow">LET’S CONNECT</p><h2 id="connect-title">A question? An idea?<br><em>Say hello.</em></h2><p>Want to talk about Active Mirror or this demo? Reach me by email.</p></div>
+      <div class="email-contact"><span class="contact-monogram" aria-hidden="true">s.</span><h3>A note to Samantha</h3><p>Start a conversation in your own email app.</p><a id="contact-email" class="button primary" href="mailto:email2aksh@gmail.com?subject=Hello%20Samantha%20%E2%80%94%20Active%20Mirror">Email Samantha</a><p class="small-note" id="contact-email-note">Opens your email app. You review your message before sending.</p></div>
+    </div></section>
+  </main>
+  <footer class="wrap"><a class="wordmark" href="#home"><span class="monogram" aria-hidden="true">s.</span><span>Samantha</span></a><p>A space for curiosity and connection.</p><div class="footer-links"><a href="https://activemirror.ai/" target="_blank" rel="noopener noreferrer">Active Mirror</a><a href="credits.html">Photo credits</a></div></footer>
+</body>
+</html>

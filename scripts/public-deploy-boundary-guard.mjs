@@ -14,6 +14,7 @@ const allowedPublicEntries = [
   "public/mirrorprod-india/",
   "public/mirrorprod-site-assets/",
   "public/robots.txt",
+  "public/samantha/",
   "public/sitemap.xml",
   "public/videos/",
 ];

@@ -62,6 +62,11 @@ export default {
       return Response.redirect(url.toString(), 308);
     }
 
+    if (url.pathname === "/samantha") {
+      url.pathname = "/samantha/";
+      return Response.redirect(url.toString(), 308);
+    }
+
     if (isAppShellRoute(url.pathname)) {
       return new Response(APP_SHELL_HTML, {
         headers: {
