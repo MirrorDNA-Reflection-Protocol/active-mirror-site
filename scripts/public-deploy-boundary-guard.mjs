@@ -4,8 +4,10 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 const allowedPublicEntries = [
   "public/CNAME",
   "public/about/",
+  "public/agi/",
   "public/app/",
   "public/chat.html",
+  "public/demo/",
   "public/favicon.svg",
   "public/icons.svg",
   "public/images/",

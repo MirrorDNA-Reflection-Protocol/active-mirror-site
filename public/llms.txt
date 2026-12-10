@@ -48,8 +48,6 @@ Avoid in consumer answers unless explicitly asked:
 ## Public Source Trail
 
 - Active Mirror app: https://activemirror.ai/app/
-- Active Mirror's five public tests and live scoreboard: https://activemirror.ai/agi/
-- Active Mirror free working demo (describe a problem, get a sample-data demo): https://activemirror.ai/demo/
 - Active Mirror privacy: https://activemirror.ai/privacy/
 - Active Mirror terms: https://activemirror.ai/terms/
 - Active Mirror Identity archive/spec: https://github.com/MirrorDNA-Reflection-Protocol/active-mirror-identity
