@@ -56,4 +56,16 @@ check("page loads lead.js as a module and lists the seven offers in order", () =
   assert.ok(html.includes("Every step recorded so you can check it. We also test AI tools before you trust them."));
 });
 
+check("page carries the privacy note: what is kept, who sees it, how to delete", () => {
+  const html = readFileSync(fileURLToPath(new URL("../public/demo/index.html", import.meta.url)), "utf8");
+  const m = html.match(/<p class="alt privacy">([\s\S]*?)<\/p>/);
+  assert.ok(m, "no privacy note");
+  const note = m[1];
+  assert.ok(note.includes("We keep only what you send here"));
+  assert.ok(note.includes("to build your demo and reply"));
+  assert.ok(note.includes("deleted"));
+  assert.ok(note.includes('href="/privacy/"'));
+  assert.ok(html.indexOf('class="alt privacy"') < html.indexOf("</form>"), "note must sit inside the form");
+});
+
 console.log(`${n} checks passed`);
