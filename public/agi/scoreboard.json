@@ -10,7 +10,8 @@
    "how": "40 tasks from ARC-AGI-2, a public reasoning test. Same model, three ways: plain, plain with the same number of tries, and AM (writes a program and checks it on the examples). Pass: AM at least 10 points above the fair comparison, with a statistical test.",
    "evidence": [
     {
-     "text": "Prediction sealed before the run: 55% chance AM passes."
+     "text": "Prediction sealed before the run: 55% chance AM passes. The sealed record is public (fingerprints only; the prediction's secret is revealed after the run so anyone can check it was not changed).",
+     "link": "https://activemirror.ai/agi/ledger.jsonl"
     },
     {
      "text": "A review by an AI from a different family than the builder flagged possible problems in the test code. Each was checked against the code: none could be reproduced. Three guard tests were added and all 65 tests pass."
