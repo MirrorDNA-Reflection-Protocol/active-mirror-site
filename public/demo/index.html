@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show us the problem, see it working | Active Mirror</title>
+<meta name="description" content="Tell Active Mirror the problem you'd pay to solve. We build a free working demo with sample data so you can judge it before paying for the real thing. Software, dashboards, AI assistants, AI video ads and scam protection.">
+<link rel="canonical" href="https://activemirror.ai/demo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0d);--ink:light-dark(#0b0b10,#f2f2f2);--muted:light-dark(#5b5b66,#a2a2ad);--mint:light-dark(#b8f5d0,#1e4a33);--mintInk:light-dark(#0b3a22,#b8f5d0);--line:light-dark(#e4e4e8,#26262c);--card:light-dark(#fafafa,#141417)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(24px,2.8vw,34px)}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead{font-size:19px;color:var(--muted);max-width:32em}
+form{display:grid;gap:12px;background:var(--mint);color:var(--mintInk);padding:clamp(18px,2.6vw,30px);border-radius:18px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea,button{font:inherit;font-size:16px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mintInk);outline-offset:2px}
+.go{min-height:50px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.alt{font-size:14px}.alt a{color:inherit}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.offer b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;counter-reset:s;list-style:none;padding:0}
+.steps li{border-top:3px solid var(--ink);padding-top:12px;counter-increment:s}
+.steps li::before{content:counter(s) ". ";font-weight:700}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:inherit}
+@media(max-width:860px){.hero .wrap,.offers,.steps{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Show us the problem. We'll show it working.</h1>
+      <p class="lead">Tell us what you'd pay to have solved. We build a free working demo with sample data, so you can see it and judge it before spending anything. If it's right, we build the real thing.</p>
+      <ol class="steps">
+        <li>You describe the problem in your own words.</li>
+        <li>We send back a working demo built around it.</li>
+        <li>You decide. No demo, no charge. No obligation.</li>
+      </ol>
+    </div>
+    <form id="f" novalidate>
+      <label>What's the problem?<textarea id="p" required placeholder="e.g. Our 14 branches send loan reports on WhatsApp and someone retypes them into Excel every Monday."></textarea></label>
+      <label>Your name<input id="n" autocomplete="name"></label>
+      <label>Organisation<input id="o" autocomplete="organization"></label>
+      <button class="go" type="submit">Send on WhatsApp</button>
+      <p class="alt">Prefer email? Write to <a href="mailto:paul@activemirror.ai">paul@activemirror.ai</a>. You'll hear back from Active Mirror; Paul Desai confirms every price himself.</p>
+    </form>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <div class="offers">
+      <div class="offer"><b>Software and dashboards</b>Turn scattered reports, sheets and WhatsApp updates into one live view your team trusts.</div>
+      <div class="offer"><b>AI assistants for your business</b>Answer customers, sort documents, draft reports. Every action is recorded so you can check what it did.</div>
+      <div class="offer"><b>AI video ads</b>Hindi and English, no shoot, with a clear AI label. <a href="/mirrorprod-india/">See samples</a>.</div>
+      <div class="offer"><b>Scam protection</b>Chetana lets your customers check a suspicious message before they lose money.</div>
+      <div class="offer"><b>Your own AI team</b>We set up AI agents inside your business, working on your files, with approvals where they matter.</div>
+      <div class="offer"><b>Something else</b>If it's a real problem and software can help, describe it. We'll tell you honestly if we can't.</div>
+    </div>
+  </div>
+</section>
+<footer class="band"><div class="wrap">Active Mirror · N1 Intelligence OPC Pvt Ltd · Goa, India · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div></footer>
+<script>
+{
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const p=document.getElementById('p').value.trim();
+  if(!p){document.getElementById('p').focus();return}
+  const n=document.getElementById('n').value.trim(),o=document.getElementById('o').value.trim();
+  const msg=`Hi Active Mirror, I'd like a demo.\n\nProblem: ${p}\nName: ${n||'-'}\nOrganisation: ${o||'-'}`;
+  window.location.href='https://wa.me/917756858857?text='+encodeURIComponent(msg);
+});
+}
+</script>
+</body>
+</html>
