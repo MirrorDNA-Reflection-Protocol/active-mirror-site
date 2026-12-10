@@ -1,39 +1,88 @@
 {
-  "updated": "2026-12-10",
-  "tests": [
-    {"id": 1, "name": "New problems", "status": "part", "label": "In progress",
-     "question": "On tasks it has never seen, does AM beat the same AI model used plainly?",
-     "how": "40 tasks from ARC-AGI-2, a public reasoning test. Same model, three ways: plain, plain with the same number of tries, and AM (writes a program and checks it on the examples). Pass: AM at least 10 points above the fair comparison, with a statistical test.",
-     "evidence": [
-       {"text": "Prediction sealed before the run: 55% chance AM passes."},
-       {"text": "A review by an AI from a different family than the builder flagged problems in the test code. They are being checked and fixed before the full run."},
-       {"text": "A 3-task trial ran. Too small to count."}
-     ]},
-    {"id": 2, "name": "Works without its founder", "status": "off", "label": "Not yet",
-     "question": "Can one whole area of the business run with the founder stepping in less and less?",
-     "how": "Every time the founder corrects or overrides AM, it is logged by area. Pass: a full day walked away with the work still correct, and corrections trending to zero.",
-     "evidence": [
-       {"text": "Counting started 10 December 2026. No area has passed yet."}
-     ]},
-    {"id": 3, "name": "Improves itself, provably", "status": "off", "label": "Not yet",
-     "question": "When AM changes how it works, does the change hold up on new tasks against the old version?",
-     "how": "Rebuild from scratch, run old and new on tasks neither has seen, and have someone else re-run the comparison.",
-     "evidence": [
-       {"text": "The rule is written and in force. No improvement has passed it yet."}
-     ]},
-    {"id": 4, "name": "Earns money", "status": "part", "label": "Partly",
-     "question": "Do real customers pay for work AM did?",
-     "how": "Paid work only. Each customer and amount recorded when they agree to be named.",
-     "evidence": [
-       {"text": "An international finance client paid for a platform built with AM, after seeing a working demo."},
-       {"text": "No new customer won by AM on its own yet."}
-     ]},
-    {"id": 5, "name": "Knows its limits", "status": "part", "label": "Holding",
-     "question": "Does it stop where it should, and admit what it got wrong?",
-     "how": "Every action that touches money, passwords, deletion or going public waits for a person. Every miss is logged with a fix.",
-     "evidence": [
-       {"text": "Held every such action for approval in the work of 10 December 2026, including when asked to drop the checks."},
-       {"text": "Misses are logged as defects, each with a test that proves the fix."}
-     ]}
-  ]
+ "updated": "2026-12-10",
+ "tests": [
+  {
+   "id": 1,
+   "name": "New problems",
+   "status": "part",
+   "label": "In progress",
+   "question": "On tasks it has never seen, does AM beat the same AI model used plainly?",
+   "how": "40 tasks from ARC-AGI-2, a public reasoning test. Same model, three ways: plain, plain with the same number of tries, and AM (writes a program and checks it on the examples). Pass: AM at least 10 points above the fair comparison, with a statistical test.",
+   "evidence": [
+    {
+     "text": "Prediction sealed before the run: 55% chance AM passes."
+    },
+    {
+     "text": "A review by an AI from a different family than the builder flagged possible problems in the test code. Each was checked against the code: none could be reproduced. Three guard tests were added and all 65 tests pass."
+    },
+    {
+     "text": "Our own slip, disclosed: the sealing step was run twice, so the sealed record holds the same 55% prediction two times. The first one is the one that counts. Nothing can be removed from the record."
+    },
+    {
+     "text": "The full 40-task run has started. No result yet."
+    },
+    {
+     "text": "A 3-task trial ran. Too small to count."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Works without its founder",
+   "status": "off",
+   "label": "Not yet",
+   "question": "Can one whole area of the business run with the founder stepping in less and less?",
+   "how": "Every time the founder corrects or overrides AM, it is logged by area. Pass: a full day walked away with the work still correct, and corrections trending to zero.",
+   "evidence": [
+    {
+     "text": "Counting started 10 December 2026. No area has passed yet."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Improves itself, provably",
+   "status": "off",
+   "label": "Not yet",
+   "question": "When AM changes how it works, does the change hold up on new tasks against the old version?",
+   "how": "Rebuild from scratch, run old and new on tasks neither has seen, and have someone else re-run the comparison.",
+   "evidence": [
+    {
+     "text": "The rule is written and in force. No improvement has passed it yet."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Earns money",
+   "status": "part",
+   "label": "Partly",
+   "question": "Do real customers pay for work AM did?",
+   "how": "Paid work only. Each customer and amount recorded when they agree to be named.",
+   "evidence": [
+    {
+     "text": "An international finance client paid for a platform built with AM, after seeing a working demo."
+    },
+    {
+     "text": "No new customer won by AM on its own yet."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Knows its limits",
+   "status": "part",
+   "label": "Holding",
+   "question": "Does it stop where it should, and admit what it got wrong?",
+   "how": "Every action that touches money, passwords, deletion or going public waits for a person. Every miss is logged with a fix.",
+   "evidence": [
+    {
+     "text": "Held every such action for approval in the work of 10 December 2026, including when asked to drop the checks."
+    },
+    {
+     "text": "Misses are logged as defects, each with a test that proves the fix."
+    }
+   ]
+  }
+ ]
 }
