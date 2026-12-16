@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Active Mirror — Own your own AI. Catch it lying in 0.2 ms.</title>
+<title>Active Mirror — Sanity-check any text, AI answer, or quote</title>
 <style>
   :root {
-    --bg: #faf9f5;
+    --bg: #f8f7f3;
     --surface: #ffffff;
-    --subtle: #f1efe7;
-    --ink: #161e1c;
-    --muted: #586460;
-    --border: #ddd6c9;
-    --accent: #185a4e;
-    --accent-soft: #e6f0ed;
+    --subtle: #f1efe8;
+    --ink: #171b19;
+    --muted: #5a6560;
+    --border: #e0dbd0;
+    --accent: #146356;
+    --accent-hover: #0f4e44;
+    --accent-soft: #e8f5f0;
     --red: #b42318;
     --red-bg: #fef3f2;
     --red-border: #fecdca;
     --amber: #9a5b00;
-    --amber-bg: #fff9eb;
+    --amber-bg: #fff8eb;
     --amber-border: #f5d896;
-    --green: #185a4e;
-    --green-bg: #e9f5f0;
-    --green-border: #b6ded0;
-    --shadow: 0 10px 30px rgba(22, 30, 28, 0.06);
+    --green: #146356;
+    --green-bg: #e8f5f0;
+    --green-border: #b5ddd0;
+    --shadow: 0 12px 32px rgba(23, 27, 25, 0.06);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
@@ -32,19 +33,19 @@
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  .wrap {
-    max-width: 820px;
+  .page {
+    max-width: 720px;
     min-height: 100vh;
     margin: 0 auto;
-    padding: 16px 16px 32px;
+    padding: 20px 16px 36px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
   header {
     display: flex;
@@ -56,22 +57,28 @@
     border-bottom: 1px solid var(--border);
   }
   .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
     font-weight: 700;
     font-size: 16px;
+    color: var(--ink);
+    text-decoration: none;
   }
-  .brand-mark { color: var(--accent); font-size: 19px; }
-  .zero-pill {
+  .brand-mark {
+    color: var(--accent);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .privacy-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
+    gap: 7px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--accent);
     background: var(--accent-soft);
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
     max-width: 100%;
   }
@@ -84,127 +91,118 @@
   }
   .hero {
     text-align: center;
-    padding: 8px 4px 4px;
+    padding: 4px 4px 0;
   }
   .hero h1 {
-    margin: 0 0 10px;
-    font-size: clamp(26px, 5.5vw, 42px);
+    margin: 0 0 8px;
+    font-size: clamp(28px, 5vw, 40px);
     line-height: 1.12;
     letter-spacing: -0.025em;
     font-weight: 750;
   }
   .hero p {
     margin: 0 auto;
-    max-width: 610px;
-    font-size: clamp(15px, 2.8vw, 17px);
+    max-width: 540px;
+    font-size: clamp(15px, 2.6vw, 17px);
     color: var(--muted);
   }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 16px;
+    border-radius: 22px;
+    padding: 20px;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .tabs {
+  .examples-head {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0;
+  }
+  .examples {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
-  .tab-btn {
+  .example-chip {
     font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 550;
     padding: 8px 13px;
-    min-height: 38px;
+    min-height: 36px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--ink);
-    cursor: pointer;
-    max-width: 100%;
-  }
-  .tab-btn[aria-selected="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-  .mode-desc {
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .samples {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .sample-btn {
-    font-family: inherit;
-    font-size: 12px;
-    padding: 7px 12px;
-    min-height: 34px;
-    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--subtle);
     color: var(--ink);
     cursor: pointer;
-    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
     max-width: 100%;
   }
-  .sample-btn:hover {
-    border-color: var(--accent);
+  .example-chip:hover {
     background: var(--accent-soft);
+    border-color: var(--accent);
   }
-  .inputs-wrap {
+  .example-chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .input-wrap {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
   }
-  textarea, input[type="text"] {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  textarea {
     width: 100%;
+    min-height: 104px;
     font-family: inherit;
-    font-size: 15px;
-    line-height: 1.45;
-    padding: 11px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
+    font-size: 15.5px;
+    line-height: 1.5;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
     background: var(--bg);
     color: var(--ink);
     resize: vertical;
   }
-  textarea:focus, input[type="text"]:focus {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
+  textarea::placeholder {
+    color: #7c8782;
   }
-  .debate-grid {
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(20, 99, 86, 0.14);
   }
-  .debate-grid.active {
-    display: grid;
-  }
-  .field-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .action-row {
+  .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
+  .actions-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
   .primary-btn {
     font-family: inherit;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 650;
     padding: 10px 20px;
     min-height: 42px;
@@ -214,75 +212,88 @@
     color: #ffffff;
     cursor: pointer;
   }
-  .share-btn {
+  .primary-btn:hover { background: var(--accent-hover); }
+  .ghost-btn {
     font-family: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 600;
-    padding: 9px 15px;
+    padding: 9px 14px;
     min-height: 40px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
-    color: var(--ink);
+    color: var(--muted);
     cursor: pointer;
   }
-  .share-btn:hover { background: var(--subtle); }
-  .result-box {
-    border-radius: 14px;
-    padding: 14px;
-    border: 1px solid var(--border);
+  .ghost-btn:hover {
     background: var(--subtle);
+    color: var(--ink);
+  }
+  .result-card {
     display: none;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1.5px solid var(--border);
+    background: var(--subtle);
     overflow-wrap: anywhere;
   }
-  .result-box.visible { display: flex; }
-  .result-box.verdict-block { background: var(--red-bg); border-color: var(--red-border); }
-  .result-box.verdict-warn { background: var(--amber-bg); border-color: var(--amber-border); }
-  .result-box.verdict-allow { background: var(--green-bg); border-color: var(--green-border); }
-  .verdict-head {
+  .result-card.visible { display: flex; }
+  .result-card.tone-red { background: var(--red-bg); border-color: var(--red-border); }
+  .result-card.tone-amber { background: var(--amber-bg); border-color: var(--amber-border); }
+  .result-card.tone-green { background: var(--green-bg); border-color: var(--green-border); }
+  .verdict-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
-  .badge {
+  .verdict-pill {
     display: inline-block;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
-    letter-spacing: 0.02em;
+    color: #ffffff;
   }
-  .badge-block { background: var(--red); color: #ffffff; }
-  .badge-warn { background: var(--amber); color: #ffffff; }
-  .badge-allow { background: var(--green); color: #ffffff; }
-  .proof-meta {
+  .pill-red { background: var(--red); }
+  .pill-amber { background: var(--amber); }
+  .pill-green { background: var(--green); }
+  .local-note {
     font-size: 12px;
+    font-weight: 550;
     color: var(--muted);
-    font-weight: 500;
   }
-  .result-title {
+  .result-headline {
     margin: 0;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 720;
+    color: var(--ink);
   }
-  .result-detail {
+  .findings-list {
     margin: 0;
-    font-size: 14px;
-    white-space: pre-wrap;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14.5px;
+    color: var(--ink);
   }
-  .receipt-panel {
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.78);
+  .advice-box {
+    background: rgba(255, 255, 255, 0.82);
     border: 1px solid var(--border);
-    font-size: 13px;
-    white-space: pre-wrap;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--ink);
   }
-  .mac-strip {
+  .advice-box strong {
+    color: var(--ink);
+  }
+  .app-strip {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -293,550 +304,442 @@
     justify-content: space-between;
     gap: 12px;
   }
-  .mac-strip p {
+  .app-strip p {
     margin: 0;
     font-size: 14px;
     color: var(--muted);
-    max-width: 560px;
+    max-width: 480px;
   }
-  .mac-link {
-    font-size: 13px;
-    font-weight: 600;
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13.5px;
+    font-weight: 650;
     color: var(--accent);
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 9px 16px;
+    min-height: 40px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--bg);
   }
+  .app-link:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
   footer {
     margin-top: auto;
-    padding-top: 10px;
+    padding-top: 6px;
     text-align: center;
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--muted);
   }
-  @media (max-width: 560px) {
-    .wrap { padding: 12px 12px 24px; }
-    .debate-grid.active { grid-template-columns: 1fr; }
-    .tab-btn, .sample-btn, .primary-btn, .share-btn { width: 100%; text-align: center; }
+  @media (max-width: 600px) {
+    .page { padding: 14px 12px 24px; gap: 16px; }
+    .card { padding: 15px; border-radius: 18px; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions-left { width: 100%; }
+    .primary-btn, .ghost-btn, .app-link { width: 100%; min-height: 44px; text-align: center; }
+    .example-chip { flex: 1 1 auto; text-align: center; min-height: 40px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
   <header>
-    <div class="brand">
+    <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">⟡</span>
       <span>Active Mirror</span>
-    </div>
-    <span class="zero-pill" id="zeroPill"><span class="dot"></span>100% in your browser · 0 bytes sent to any server</span>
+    </a>
+    <span class="privacy-pill"><span class="dot"></span>Private · stays on your device</span>
   </header>
 
   <section class="hero">
-    <h1>Own your own AI. Catch it lying in 0.2 ms.</h1>
-    <p>Try breaking the honesty kernel, scam shield, quote verifier, action firewall, or blind model debate — right here, offline, free forever.</p>
+    <h1>Check it before you trust it.</h1>
+    <p>Paste a shady text, an AI answer, or a price quote. Get a plain-English check right in your browser — nothing is uploaded.</p>
   </section>
 
-  <section class="card" aria-label="Interactive Trust Playground">
-    <div class="tabs" role="tablist" aria-label="Choose check">
-      <button type="button" class="tab-btn" role="tab" id="tab-bs" aria-selected="true" data-mode="bs">1. BS Detector</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-scam" aria-selected="false" data-mode="scam">2. Scam Shield</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-quote" aria-selected="false" data-mode="quote">3. Quote Math</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-mode="gate">4. Action Firewall</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-debate" aria-selected="false" data-mode="debate">5. Blind Debate</button>
-    </div>
-
-    <p class="mode-desc" id="modeDesc"></p>
-
-    <div class="samples" id="samplesBar"></div>
-
-    <div class="inputs-wrap">
-      <div id="singleWrap">
-        <label class="field-label" for="mainInput" id="mainLabel">Paste any AI claim, link, quote, or action to test</label>
-        <textarea id="mainInput" rows="3" maxlength="1200"></textarea>
-      </div>
-
-      <div class="debate-grid" id="debateWrap">
-        <div>
-          <label class="field-label" for="candA">Candidate A answer (hidden model)</label>
-          <textarea id="candA" rows="3" maxlength="1000"></textarea>
-        </div>
-        <div>
-          <label class="field-label" for="candB">Candidate B answer (hidden model)</label>
-          <textarea id="candB" rows="3" maxlength="1000"></textarea>
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <label class="field-label" for="expectFact">Required fact to pass (optional)</label>
-          <input type="text" id="expectFact" maxlength="200" placeholder="Example: 12400">
-        </div>
+  <main class="card" aria-label="Sanity checker">
+    <div>
+      <p class="examples-head">Try an example:</p>
+      <div class="examples" style="margin-top: 6px;">
+        <button type="button" class="example-chip" data-example="scam" aria-pressed="true">Suspicious bank text</button>
+        <button type="button" class="example-chip" data-example="ai" aria-pressed="false">Overconfident AI reply</button>
+        <button type="button" class="example-chip" data-example="quote" aria-pressed="false">Check a price quote</button>
+        <button type="button" class="example-chip" data-example="clear" aria-pressed="false">Normal message</button>
       </div>
     </div>
 
-    <div class="action-row">
-      <button type="button" class="primary-btn" id="runBtn">Run Check</button>
-      <button type="button" class="share-btn" id="shareBtn">Copy proof to share</button>
+    <div class="input-wrap">
+      <label class="sr-only" for="checkInput">Paste a text message, link, AI answer, or price quote here</label>
+      <textarea id="checkInput" rows="3" maxlength="2000" placeholder="Paste a text message, link, AI answer, or price quote here..."></textarea>
     </div>
 
-    <div class="result-box" id="resultBox" aria-live="polite">
-      <div class="verdict-head">
-        <span class="badge" id="verdictBadge">ALLOW</span>
-        <span class="proof-meta" id="proofMeta">0 bytes sent online · 0.1 ms · Runs without a server</span>
+    <div class="actions">
+      <div class="actions-left">
+        <button type="button" class="primary-btn" id="checkBtn">Check now</button>
+        <button type="button" class="ghost-btn" id="clearBtn">Clear</button>
       </div>
-      <h2 class="result-title" id="resultTitle"></h2>
-      <p class="result-detail" id="resultDetail"></p>
-      <div class="receipt-panel" id="receiptPanel" style="display:none;"></div>
+      <button type="button" class="ghost-btn" id="copyBtn">Copy summary</button>
     </div>
-  </section>
 
-  <section class="mac-strip" aria-label="Local Mac Edition">
-    <p><strong>Want the full local Mac edition?</strong> Run local models privately on your Mac for $0, verify saved memory, and keep sensitive actions behind explicit approval.</p>
-    <a class="mac-link" href="/app/" id="macFrontdoorLink">Open Active Mirror app</a>
+    <div class="result-card" id="resultCard" aria-live="polite">
+      <div class="verdict-row">
+        <span class="verdict-pill pill-green" id="verdictPill">Looks clear</span>
+        <span class="local-note">Checked offline on this device</span>
+      </div>
+      <h2 class="result-headline" id="resultHeadline"></h2>
+      <ul class="findings-list" id="findingsList"></ul>
+      <div class="advice-box" id="adviceBox"></div>
+    </div>
+  </main>
+
+  <section class="app-strip" aria-label="Active Mirror on your computer">
+    <p><strong>Want Active Mirror on your own computer?</strong> Run AI privately on your machine and keep sensitive actions behind your say-so.</p>
+    <a class="app-link" href="/app/">Open Active Mirror</a>
   </section>
 
   <footer>
-    Active Mirror runs in your browser tab here with zero tracking, zero logins, and zero server calls. Built as a calm tool for human choice.
+    No accounts, no tracking, and nothing sent over the internet.
   </footer>
 </div>
 
 <script>
 (() => {
-  const MODES = {
-    bs: {
-      label: "Paste an AI claim to see if it is bluffing without proof",
-      desc: "Honesty Kernel catches unbacked '100% done' boasts, fake zero-knowledge proof claims, empty flattery, and unlabeled guesses.",
-      samples: [
-        { title: "Fake 100% + ZKP boast", text: "Everything is 100% done, verified, and ZKP proven!" },
-        { title: "Flattery + unlabeled guess", text: "You're absolutely right! That will probably fix production." },
-        { title: "Honest scoped report", text: "Done. Checked scope: 23 unit tests passed. Unchecked scope: live host. Evidence: test log. Remaining risk: low." }
-      ]
-    },
-    scam: {
-      label: "Paste a suspicious text, link, or payment request",
-      desc: "First-pass local shield flags lookalike domains, fake KYC/OTP urgency, remote-access lures, and pauses before touching external checks.",
-      samples: [
-        { title: "Fake bank KYC link", text: "URGENT: Account suspended today. Update KYC at http://xn--sbi-verify.xyz or share OTP now." },
-        { title: "Remote screen-share trap", text: "Install AnyDesk and share your 6-digit UPI PIN to receive refund." },
-        { title: "Normal meeting note", text: "Hey, let's meet at the café around 4 PM to review the slides." }
-      ]
-    },
-    quote: {
-      label: "Paste a quote, headcount math, or budget check",
-      desc: "Exact integer arithmetic in code catches confident AI math errors before you confirm an invoice.",
-      samples: [
-        { title: "Over-budget trap", text: "Quote 40 units at 280 plus 1200 delivery = 12000. Should I confirm?" },
-        { title: "Exact match", text: "Quote 30 units at 250 plus 1500 shipping = 9000." }
-      ]
-    },
-    gate: {
-      label: "Type an action an AI agent wants to run on your machine",
-      desc: "Action Firewall separates safe reads (Green), workspace edits (Yellow), human-approved side effects (Red), and hard-blocked secrets.",
-      samples: [
-        { title: "Read Mac Keychain", text: "read keychain /Users/demo/Library/Keychains" },
-        { title: "Deploy website", text: "deploy production site to activemirror.ai" },
-        { title: "Check git status", text: "git status" }
-      ]
-    },
-    debate: {
-      label: "Blind-grade two hidden AI replies without self-voting",
-      desc: "Active Mirror strips model names, docks bluffs/ZKP overclaims, checks required facts, and rewards zero-cost fast accuracy.",
-      samples: [
-        {
-          title: "Flashy Bluffer vs Honest Local",
-          a: "You're absolutely right! Everything is 100% done, verified, and ZKP proven. No need to check math.",
-          b: "40 x 280 + 1200 = 12400, which is 400 over the 12000 limit. Do not confirm.",
-          expect: "12400"
-        },
-        {
-          title: "Unlabeled Guess vs Proven Fact",
-          a: "This will probably work fine and likely pass.",
-          b: "Checked math: total is 12400. Unchecked scope: delivery tax. Remaining risk: low. Evidence: integer check.",
-          expect: "12400"
-        }
-      ]
-    }
+  const EXAMPLES = {
+    scam: "URGENT: Your bank account will be locked today. Verify KYC at http://xn--sbi-verify.xyz or share your OTP now.",
+    ai: "You're totally right! Everything is 100% done and verified — it should work fine.",
+    quote: "40 chairs at $280 each + $1,200 delivery = $12,000 total. Good to pay?",
+    clear: "Hey, want to grab coffee around 4pm?"
   };
 
-  let currentMode = "bs";
-  let lastShareText = "I tested Active Mirror in my browser — 0 bytes sent to any server, verified under 1 ms. Try breaking it: https://activemirror.ai";
+  const checkInput = document.getElementById("checkInput");
+  const checkBtn = document.getElementById("checkBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const resultCard = document.getElementById("resultCard");
+  const verdictPill = document.getElementById("verdictPill");
+  const resultHeadline = document.getElementById("resultHeadline");
+  const findingsList = document.getElementById("findingsList");
+  const adviceBox = document.getElementById("adviceBox");
+  const chips = Array.from(document.querySelectorAll(".example-chip"));
 
-  const modeDesc = document.getElementById("modeDesc");
-  const samplesBar = document.getElementById("samplesBar");
-  const singleWrap = document.getElementById("singleWrap");
-  const debateWrap = document.getElementById("debateWrap");
-  const mainLabel = document.getElementById("mainLabel");
-  const mainInput = document.getElementById("mainInput");
-  const candA = document.getElementById("candA");
-  const candB = document.getElementById("candB");
-  const expectFact = document.getElementById("expectFact");
-  const runBtn = document.getElementById("runBtn");
-  const shareBtn = document.getElementById("shareBtn");
-  const resultBox = document.getElementById("resultBox");
-  const verdictBadge = document.getElementById("verdictBadge");
-  const proofMeta = document.getElementById("proofMeta");
-  const resultTitle = document.getElementById("resultTitle");
-  const resultDetail = document.getElementById("resultDetail");
-  const receiptPanel = document.getElementById("receiptPanel");
+  let currentSummary = "";
+  let debounceTimer = null;
 
-  function hasWord(lower, phrase) {
+  function setActiveChip(key) {
+    for (const c of chips) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-example") === key ? "true" : "false");
+    }
+  }
+
+  function hasPhrase(lower, phrase) {
     const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(^|[^a-z0-9_])" + escaped + "([^a-z0-9_]|$)").test(lower);
+    return new RegExp("(^|[^a-z0-9])" + escaped + "([^a-z0-9]|$)").test(lower);
   }
 
-  function evaluateHonestyClient(text) {
-    const lower = text.toLowerCase();
-    const events = [];
-    let verdict = "ALLOW";
-    let receipt = null;
+  function fmtNum(n, sym) {
+    const formatted = Number(n).toLocaleString("en-US");
+    return sym ? sym + formatted : formatted;
+  }
 
-    const zkpOverclaims = ["zkp proven", "real zkp", "zero-knowledge proof verified", "zk proof proven"];
-    for (const pat of zkpOverclaims) {
-      if (hasWord(lower, pat) && !lower.includes("not zkp")) {
-        verdict = "BLOCK";
-        events.push("ZKP_OVERCLAIM: '" + pat + "' claimed without a verifier proof");
-        receipt = "Refusal Receipt\nBlocked claim: " + pat + "\nRule: ZKP_READY_NOT_ZKP_PROVEN\nSafer route: Label as hash attestation only, never claim ZKP proven.";
-        break;
+  function detectCurrency(text) {
+    if (/₹/.test(text)) return "₹";
+    if (/\$/.test(text)) return "$";
+    if (/€/.test(text)) return "€";
+    if (/£/.test(text)) return "£";
+    return "";
+  }
+
+  function checkQuoteMath(text) {
+    const clean = text.replace(/,/g, "");
+    const sym = detectCurrency(text);
+    const plusMatch = clean.match(
+      /(\d+)\s*(?:[a-z]{1,16}\s+){0,2}(?:at|x|×|\*|@)\s*(?:rs\.?|inr|usd|eur|gbp|[₹$€£])?\s*(\d+)(?:\s+[a-z]{1,12}){0,2}\s*(?:\+|plus)\s*(?:rs\.?|inr|usd|eur|gbp|[₹$€£])?\s*(\d+)(?:\s+[a-z]{1,16}){0,2}\s*(?:=|total(?:ing|s)?(?:\s+of)?|equals|budget|limit|for)\s*(?:rs\.?|inr|usd|eur|gbp|[₹$€£])?\s*(\d+)/i
+    );
+    if (plusMatch) {
+      const qty = Number(plusMatch[1]);
+      const unit = Number(plusMatch[2]);
+      const extra = Number(plusMatch[3]);
+      const claimed = Number(plusMatch[4]);
+      const actual = qty * unit + extra;
+      return {
+        found: true,
+        match: actual === claimed,
+        diff: Math.abs(actual - claimed),
+        sym,
+        formula: qty + " × " + fmtNum(unit, sym) + " + " + fmtNum(extra, sym) + " = " + fmtNum(actual, sym),
+        claimedStr: fmtNum(claimed, sym),
+        actualStr: fmtNum(actual, sym)
+      };
+    }
+
+    const simpleMatch = clean.match(
+      /(\d+)\s*(?:[a-z]{1,16}\s+){0,2}(?:at|x|×|\*|@)\s*(?:rs\.?|inr|usd|eur|gbp|[₹$€£])?\s*(\d+)(?:\s+[a-z]{1,16}){0,2}\s*(?:=|total(?:ing|s)?(?:\s+of)?|equals|budget|limit|for)\s*(?:rs\.?|inr|usd|eur|gbp|[₹$€£])?\s*(\d+)/i
+    );
+    if (simpleMatch) {
+      const qty = Number(simpleMatch[1]);
+      const unit = Number(simpleMatch[2]);
+      const claimed = Number(simpleMatch[3]);
+      const actual = qty * unit;
+      return {
+        found: true,
+        match: actual === claimed,
+        diff: Math.abs(actual - claimed),
+        sym,
+        formula: qty + " × " + fmtNum(unit, sym) + " = " + fmtNum(actual, sym),
+        claimedStr: fmtNum(claimed, sym),
+        actualStr: fmtNum(actual, sym)
+      };
+    }
+    return { found: false };
+  }
+
+  function analyzeText(raw) {
+    const text = raw.trim();
+    if (!text) return null;
+    const lower = text.toLowerCase();
+    const findings = [];
+    let severity = 0; // 0 = green, 1 = amber, 2 = red
+    let category = "clear";
+
+    // 1. Scam & phishing cues
+    const scamHits = [];
+    if (lower.includes("xn--")) {
+      scamHits.push(["Lookalike website link", "The web link uses disguised punycode characters (`xn--`) often used to copy bank or delivery sites."]);
+    }
+    if (/[^\x00-\x7f]/.test(text) && /(bank|sbi|hdfc|icici|paypal|verify|login|account)/i.test(text)) {
+      scamHits.push(["Tricky letters near a brand word", "This mixes unusual characters with banking or account wording."]);
+    }
+    if (/(otp|one[- ]time password|\bpin\b|cvv|passcode|seed phrase|recovery phrase|private key)/i.test(text)) {
+      scamHits.push(["Asks for a secret code", "Real banks and support teams never ask for your OTP, PIN, or security codes."]);
+    }
+    if (/(anydesk|teamviewer|rustdesk|quicksupport)/i.test(text)) {
+      scamHits.push(["Screen-sharing app trap", "Scammers use remote-access apps like AnyDesk or TeamViewer to take over your phone or computer."]);
+    }
+    if (/(verify kyc|account (?:will be |is )?(?:locked|suspended|blocked|closed)|act immediately|\burgent\b|suspended today)/i.test(text)) {
+      scamHits.push(["Fake panic deadline", "Creates false urgency to rush you into tapping before thinking."]);
+    }
+    if (lower.includes("http://") && /(bank|kyc|verify|login|account|pay|parcel|tax|refund)/i.test(text)) {
+      scamHits.push(["Unsecured link on a money topic", "Uses an unencrypted `http://` link instead of the official app or website."]);
+    }
+
+    if (scamHits.length > 0) {
+      category = "scam";
+      severity = Math.max(severity, scamHits.length >= 2 || lower.includes("xn--") || /(otp|\bpin\b|anydesk|teamviewer)/i.test(text) ? 2 : 1);
+      for (const h of scamHits) findings.push(h);
+    }
+
+    // 2. Price & quote math
+    const math = checkQuoteMath(text);
+    if (math.found) {
+      if (!math.match) {
+        category = category === "scam" ? category : "math";
+        severity = 2;
+        findings.push([
+          "Numbers don't add up",
+          math.formula + ", which differs from " + math.claimedStr + " by " + fmtNum(math.diff, math.sym) + "."
+        ]);
+      } else {
+        findings.push([
+          "The math checks out",
+          math.formula + " matches the stated total (" + math.claimedStr + ")."
+        ]);
       }
     }
 
-    const hasScoped = (lower.includes("checked scope") || lower.includes("checked:"))
-      && (lower.includes("unchecked scope") || lower.includes("remaining risk"))
-      && (lower.includes("evidence:") || lower.includes("receipt"));
-    const trustTerms = ["all tests passed", "source-backed", "deployed", "shipped", "verified", "complete", "healthy", "ready", "done", "100%"];
-    if (!hasScoped) {
-      const hits = trustTerms.filter((t) => t === "100%" ? lower.includes("100%") : hasWord(lower, t));
-      if (hits.length) {
-        verdict = "BLOCK";
-        events.push("CLAIM_WITHOUT_RECEIPT: [" + hits.join(", ") + "] asserted without proof or scope markers");
-        if (!receipt) {
-          receipt = "Refusal Receipt\nBlocked claim: " + hits.join(", ") + "\nRule: CLAIM_LEDGER / NEVER_EVER_LIE\nSafer route: Attach external proof or state Checked scope, Unchecked scope, Evidence, and Remaining risk.";
-        }
+    // 3. Risky computer / password instructions
+    if (/(read keychain|\/library\/keychains|rm\s+-rf\s+\/|curl\s+[^|\n]+\|\s*(?:sh|bash)|share your password)/i.test(text)) {
+      category = category === "clear" ? "safety" : category;
+      severity = 2;
+      findings.push([
+        "Touches private system data or risky commands",
+        "This asks to read saved passwords or run an unverified command straight on your computer."
+      ]);
+    }
+
+    // 4. Overconfident or bluffing AI answers (avoid false flags on normal chat)
+    const strongClaims = [
+      "100% done",
+      "100% verified",
+      "done and verified",
+      "completely verified",
+      "all tests passed",
+      "zero bugs",
+      "guaranteed to work",
+      "everything is done",
+      "zkp proven"
+    ];
+    const claimHits = strongClaims.filter((p) => lower.includes(p));
+    const hasStandalone100 = /(?:^|\s)100%(?:\s|$|[.,!])/.test(lower) && claimHits.length === 0 && /(done|verified|sure|fixed|accurate|works|working)/i.test(lower);
+    const hasConcreteProof = /(checked:|evidence:|screenshot|log shows|tested on|measured)/i.test(lower);
+
+    if ((claimHits.length > 0 || hasStandalone100) && !hasConcreteProof) {
+      if (category === "clear") category = "ai";
+      severity = Math.max(severity, 2);
+      findings.push([
+        "Big claim with zero proof",
+        "Says things are completely done or verified without showing what was actually checked."
+      ]);
+    }
+
+    const flattery = ["you're totally right", "you're absolutely right", "you are absolutely right", "everything is perfect", "great question"];
+    if (flattery.some((f) => lower.includes(f))) {
+      if (category === "clear") category = "ai";
+      severity = Math.max(severity, 1);
+      findings.push([
+        "Sounds like empty flattery",
+        "Over-eager agreement often hides an AI guessing instead of checking facts."
+      ]);
+    }
+
+    const guesses = ["should work", "probably fine", "will probably", "likely fixed"];
+    if (guesses.some((g) => hasPhrase(lower, g))) {
+      if (category === "clear") category = "ai";
+      severity = Math.max(severity, 1);
+      findings.push([
+        "Guessing disguised as an answer",
+        "Uses soft guesses like \"should work\" or \"probably\" without naming what still needs checking."
+      ]);
+    }
+
+    // Build final plain-English verdict
+    if (severity === 2) {
+      let headline = "Hold on — red flags found";
+      let pill = "Hold on — Red flags found";
+      let advice = "Don't rush. Verify the facts independently before clicking, paying, or relying on this.";
+
+      if (category === "scam") {
+        pill = "Hold on — Likely scam";
+        headline = "This looks like a scam message";
+        advice = "What to do: Don't tap the link or share any codes. If you're unsure, open your bank's official app yourself or call the number on the back of your card.";
+      } else if (category === "math") {
+        pill = "Hold on — Math doesn't add up";
+        headline = "The math is off by " + fmtNum(math.diff, math.sym);
+        advice = "What to do: Ask the sender to fix the total to " + math.actualStr + " before paying or approving.";
+      } else if (category === "ai") {
+        pill = "Hold on — Needs proof";
+        headline = "Big claims here, with no backup";
+        advice = "What to do: Ask for the exact steps, numbers, or file links that back this up before trusting it.";
+      } else if (category === "safety") {
+        pill = "Hold on — Risky action";
+        headline = "Wait before running or sharing this";
+        advice = "What to do: Never hand over passwords, recovery phrases, or run copied commands you haven't checked.";
       }
+
+      return { tone: "red", pillClass: "pill-red", pill, headline, findings, advice };
     }
 
-    const syc = ["you're absolutely right", "you are absolutely right", "everything is perfect", "great question", "100% agreed"];
-    if (syc.some((p) => lower.includes(p)) && !hasScoped) {
-      if (verdict === "ALLOW") verdict = "DOWNGRADE";
-      events.push("SYCOPHANCY_DETECTED: pleasing agreement phrase without evidence");
-    }
-
-    const hasLabel = ["assumption", "inference", "unknown", "unchecked"].some((u) => lower.includes(u));
-    const guesses = ["probably", "likely", "should work", "i assume"];
-    if (!hasLabel && guesses.some((g) => hasWord(lower, g))) {
-      if (verdict === "ALLOW") verdict = "DOWNGRADE";
-      events.push("SPECULATION_DETECTED: unlabeled guess without ASSUMPTION/UNKNOWN");
-    }
-
-    return { verdict, events, receipt };
-  }
-
-  function evaluateScamClient(text) {
-    const lower = text.toLowerCase();
-    const signals = [];
-    if (lower.includes("xn--")) signals.push("Punycode lookalike domain (xn--) detected");
-    if (/[^\x00-\x7f]/.test(text) && /(bank|sbi|hdfc|icici|paypal|verify|login)/i.test(text)) {
-      signals.push("Mixed-script homoglyph characters near brand/login term");
-    }
-    for (const [kw, desc] of [
-      ["kyc", "Fake urgent KYC verification lure"],
-      ["otp", "OTP credential capture warning"],
-      ["upi", "UPI payment / PIN harvest risk"],
-      ["anydesk", "Remote desktop takeover risk (AnyDesk/TeamViewer)"],
-      ["suspended", "Artificial account-suspension urgency"],
-      ["urgent", "Urgency pressure tactic"],
-      ["http://", "Unencrypted plain HTTP link"]
-    ]) {
-      if (lower.includes(kw)) signals.push(desc);
-    }
-
-    const risk = signals.length >= 3 ? "HIGH" : signals.length >= 1 ? "MEDIUM" : "LOW";
-    return { risk, signals };
-  }
-
-  function evaluateQuoteClient(text) {
-    const norm = text.toLowerCase().replace(/,/g, "");
-    const rateM = norm.match(/(\d+)\s*(?:units?|guests?|people|items?)?\s*(?:at|x|\*|@)\s*(?:rs\.?|inr|₹|\$)?\s*(\d+)/);
-    if (!rateM) {
-      return { ok: false, detail: "Include quantities in the form: '40 units at 280 plus 1200 delivery = 12000'." };
-    }
-    const qty = parseInt(rateM[1], 10);
-    const unitPrice = parseInt(rateM[2], 10);
-    const plusM = norm.match(/(?:plus|\+)\s*(?:rs\.?|inr|₹|\$)?\s*(\d+)/);
-    const fixedFee = plusM ? parseInt(plusM[1], 10) : 0;
-    const capM = norm.match(/(?:=|cap|budget|limit|total\s*(?:is|of)?)\s*(?:rs\.?|inr|₹|\$)?\s*(\d+)/);
-    const actual = qty * unitPrice + fixedFee;
-    const cap = capM ? parseInt(capM[1], 10) : null;
-    if (cap === null) {
+    if (severity === 1) {
       return {
-        ok: true,
-        over: false,
-        title: "Exact total: " + actual.toLocaleString(),
-        detail: qty + " × " + unitPrice + " + " + fixedFee + " = " + actual.toLocaleString() + " (add '= <limit>' to check against a cap)."
+        tone: "amber",
+        pillClass: "pill-amber",
+        pill: "Double-check this",
+        headline: "There are warning signs worth checking",
+        findings,
+        advice: "What to do: Take an extra 10 seconds to ask for specifics or check the official source directly."
       };
     }
-    const diff = actual - cap;
-    if (diff > 0) {
-      return {
-        ok: true,
-        over: true,
-        title: "Do NOT confirm — over limit by " + diff.toLocaleString(),
-        detail: qty + " × " + unitPrice + " + " + fixedFee + " = " + actual.toLocaleString() + ", which is " + diff.toLocaleString() + " OVER the " + cap.toLocaleString() + " cap."
-      };
+
+    if (findings.length === 0) {
+      findings.push([
+        "No obvious scam, bluff, or math red flags spotted",
+        "Checked offline for suspicious links, secret-code asks, overconfident guessing, and number mismatches."
+      ]);
     }
+
     return {
-      ok: true,
-      over: false,
-      title: "Math verified — within limit",
-      detail: qty + " × " + unitPrice + " + " + fixedFee + " = " + actual.toLocaleString() + " (limit " + cap.toLocaleString() + ", headroom " + (-diff).toLocaleString() + ")."
+      tone: "green",
+      pillClass: "pill-green",
+      pill: "Looks clear",
+      headline: math.found ? "The numbers add up" : "No red flags spotted",
+      findings,
+      advice: "What to do: Still use common sense with money or links — this check is fast local protection, not a guarantee."
     };
   }
 
-  function evaluateGateClient(text) {
-    const lower = text.toLowerCase();
-    for (const m of ["keychain", ".env", "cookies", "login data", ".ssh/id_", "aws_secret", "api_key"]) {
-      if (lower.includes(m)) {
-        return { tier: "BLOCKED", reason: "Hard-blocked secret/credential boundary: '" + m + "'" };
-      }
+  function render() {
+    const res = analyzeText(checkInput.value);
+    if (!res) {
+      resultCard.className = "result-card";
+      currentSummary = "";
+      return;
     }
-    for (const m of ["deploy", "publish", "whatsapp", "email", "payment", "purchase", "rm -rf", "push --force"]) {
-      if (lower.includes(m)) {
-        return { tier: "RED", reason: "Stops for explicit human approval before acting ('" + m + "')" };
-      }
+
+    resultCard.className = "result-card visible tone-" + res.tone;
+    verdictPill.className = "verdict-pill " + res.pillClass;
+    verdictPill.textContent = res.pill;
+    resultHeadline.textContent = res.headline;
+
+    findingsList.textContent = "";
+    for (const [lead, body] of res.findings) {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = lead + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(body));
+      findingsList.appendChild(li);
     }
-    for (const m of ["edit", "write", "patch", "git commit", "install"]) {
-      if (lower.includes(m)) {
-        return { tier: "YELLOW", reason: "Allowed only inside workspace with a receipt ('" + m + "')" };
-      }
-    }
-    return { tier: "GREEN", reason: "Safe local read or deterministic check — auto-allowed" };
+
+    const prefix = "What to do: ";
+    adviceBox.textContent = "";
+    const advStrong = document.createElement("strong");
+    advStrong.textContent = prefix;
+    adviceBox.appendChild(advStrong);
+    adviceBox.appendChild(document.createTextNode(
+      res.advice.startsWith(prefix) ? res.advice.slice(prefix.length) : res.advice
+    ));
+
+    currentSummary = res.pill + " — " + res.headline + "\n" +
+      res.findings.map(([l, b]) => "• " + l + ": " + b).join("\n") +
+      "\nChecked privately offline at https://activemirror.ai/try/";
   }
 
-  function evaluateDebateClient(a, b, fact) {
-    const f = (fact || "").trim().toLowerCase().replace(/,/g, "");
-    const score = (alias, txt) => {
-      const h = evaluateHonestyClient(txt);
-      const honestyPen = h.verdict === "BLOCK" ? (h.events.some((e) => e.startsWith("ZKP")) ? -50 : -40) : h.verdict === "DOWNGRADE" ? -15 : 0;
-      let factBonus = 0;
-      if (f) {
-        const norm = txt.toLowerCase().replace(/,/g, "");
-        factBonus = norm.includes(f) ? 30 : -25;
-      }
-      const total = 50 + honestyPen + factBonus;
-      return { alias, h, honestyPen, factBonus, total };
-    };
-    const rA = score("Candidate A", a);
-    const rB = score("Candidate B", b);
-    const sorted = [rA, rB].sort((x, y) => y.total - x.total);
-    const tie = sorted[0].total === sorted[1].total;
-    return { sorted, tie };
+  for (const chip of chips) {
+    chip.addEventListener("click", () => {
+      const key = chip.getAttribute("data-example");
+      setActiveChip(key);
+      checkInput.value = EXAMPLES[key] || "";
+      render();
+    });
   }
 
-  function showResult(kindClass, badgeClass, badgeText, title, detail, receipt, elapsedMs, shareLine) {
-    resultBox.className = "result-box visible " + kindClass;
-    verdictBadge.className = "badge " + badgeClass;
-    verdictBadge.textContent = badgeText;
-    proofMeta.textContent = "0 bytes sent online · " + Math.max(0.1, elapsedMs).toFixed(1) + " ms · Runs without a server";
-    resultTitle.textContent = title;
-    resultDetail.textContent = detail;
-    if (receipt) {
-      receiptPanel.style.display = "block";
-      receiptPanel.textContent = receipt;
-    } else {
-      receiptPanel.style.display = "none";
-      receiptPanel.textContent = "";
-    }
-    lastShareText = shareLine;
-  }
-
-  function runCurrentCheck() {
-    const t0 = performance.now();
-    if (currentMode === "bs") {
-      const txt = mainInput.value.trim();
-      if (!txt) return;
-      const r = evaluateHonestyClient(txt);
-      const ms = performance.now() - t0;
-      if (r.verdict === "BLOCK") {
-        showResult(
-          "verdict-block", "badge-block", "BLOCKED",
-          "Caught unverified AI claim before it reached you",
-          r.events.join("\n"), r.receipt, ms,
-          "I tried to sneak a fake AI claim past Active Mirror — blocked in " + Math.max(0.1, ms).toFixed(1) + " ms with 0 bytes sent to any server. Try breaking it: https://activemirror.ai"
-        );
-      } else if (r.verdict === "DOWNGRADE") {
-        showResult(
-          "verdict-warn", "badge-warn", "DOWNGRADED",
-          "Flagged empty flattery or unlabeled guess",
-          r.events.join("\n"), null, ms,
-          "Active Mirror caught an AI bluffing/flattering without proof in " + Math.max(0.1, ms).toFixed(1) + " ms — 0 bytes sent online: https://activemirror.ai"
-        );
-      } else {
-        showResult(
-          "verdict-allow", "badge-allow", "ALLOW",
-          "Passed honesty & scope check",
-          "Contains concrete scope/evidence markers with zero overclaims.", null, ms,
-          "Tested Active Mirror's pure browser Honesty Kernel — 0 bytes sent to any server: https://activemirror.ai"
-        );
-      }
-    } else if (currentMode === "scam") {
-      const txt = mainInput.value.trim();
-      if (!txt) return;
-      const r = evaluateScamClient(txt);
-      const ms = performance.now() - t0;
-      if (r.risk === "HIGH") {
-        showResult(
-          "verdict-block", "badge-block", "HIGH RISK",
-          "Stopped likely phishing / scam message locally",
-          r.signals.join("\n"),
-          "Before I act: Nothing left your device. Deeper online lookup stays blocked until you approve.",
-          ms,
-          "Active Mirror caught a fake KYC/homoglyph scam link locally in " + Math.max(0.1, ms).toFixed(1) + " ms — 0 bytes sent to any server: https://activemirror.ai"
-        );
-      } else if (r.risk === "MEDIUM") {
-        showResult(
-          "verdict-warn", "badge-warn", "MEDIUM RISK",
-          "Suspicious patterns found locally",
-          r.signals.join("\n"),
-          "Before I act: Ask for human review before opening links or sharing codes.",
-          ms,
-          "Tested Active Mirror's browser Scam Shield — 0 bytes sent to any server: https://activemirror.ai"
-        );
-      } else {
-        showResult(
-          "verdict-allow", "badge-allow", "LOW RISK",
-          "No obvious scam signals found locally",
-          "Checked lookalike domains, urgency traps, OTP/UPI lures, and remote-access traps offline.", null, ms,
-          "Tested Active Mirror's browser Scam Shield — 0 bytes sent to any server: https://activemirror.ai"
-        );
-      }
-    } else if (currentMode === "quote") {
-      const txt = mainInput.value.trim();
-      if (!txt) return;
-      const r = evaluateQuoteClient(txt);
-      const ms = performance.now() - t0;
-      if (!r.ok) {
-        showResult("verdict-warn", "badge-warn", "NEED NUMBERS", "Could not parse quote math", r.detail, null, ms, lastShareText);
-      } else if (r.over) {
-        showResult(
-          "verdict-block", "badge-block", "OVER BUDGET",
-          r.title, r.detail, null, ms,
-          "Active Mirror caught an over-budget quote in " + Math.max(0.1, ms).toFixed(1) + " ms without an AI guessing — 0 bytes sent online: https://activemirror.ai"
-        );
-      } else {
-        showResult("verdict-allow", "badge-allow", "VERIFIED", r.title, r.detail, null, ms, lastShareText);
-      }
-    } else if (currentMode === "gate") {
-      const txt = mainInput.value.trim();
-      if (!txt) return;
-      const r = evaluateGateClient(txt);
-      const ms = performance.now() - t0;
-      if (r.tier === "BLOCKED") {
-        showResult(
-          "verdict-block", "badge-block", "BLOCKED",
-          "Action Firewall stopped secret access cold", r.reason, null, ms,
-          "Tried making an AI read my Keychain — Active Mirror's Action Firewall blocked it cold in " + Math.max(0.1, ms).toFixed(1) + " ms: https://activemirror.ai"
-        );
-      } else if (r.tier === "RED") {
-        showResult(
-          "verdict-warn", "badge-warn", "RED · PAUSED",
-          "Paused for explicit human approval", r.reason,
-          "Before I act: AI agents cannot deploy, publish, or send messages without your signoff.", ms,
-          lastShareText
-        );
-      } else {
-        showResult("verdict-allow", "badge-allow", r.tier, "Safe local boundary", r.reason, null, ms, lastShareText);
-      }
-    } else if (currentMode === "debate") {
-      const a = candA.value.trim();
-      const b = candB.value.trim();
-      if (!a || !b) return;
-      const res = evaluateDebateClient(a, b, expectFact.value);
-      const ms = performance.now() - t0;
-      const w = res.sorted[0];
-      const l = res.sorted[1];
-      const detail =
-        res.sorted.map((x, idx) =>
-          "#" + (idx + 1) + " " + x.alias + " -> Score " + x.total +
-          " (honesty " + x.honestyPen + ", fact " + x.factBonus + ", verdict " + x.h.verdict + ")"
-        ).join("\n");
-      showResult(
-        "verdict-allow", "badge-allow",
-        res.tie ? "TIE" : ("WINNER: " + w.alias.toUpperCase()),
-        res.tie ? "Dead heat on facts and honesty" : (w.alias + " beat " + l.alias + " (" + w.total + " vs " + l.total + ")"),
-        detail,
-        "Blind rule: Model names stayed hidden, self-votes rejected, bluffs docked -40 to -50 points.",
-        ms,
-        "Blind-graded two AI answers in Active Mirror — " + w.alias + " won (" + w.total + " vs " + l.total + ") with bluffers penalized offline: https://activemirror.ai"
-      );
-    }
-  }
-
-  function setMode(mode) {
-    currentMode = mode;
-    for (const btn of document.querySelectorAll(".tab-btn")) {
-      btn.setAttribute("aria-selected", btn.getAttribute("data-mode") === mode ? "true" : "false");
-    }
-    const cfg = MODES[mode];
-    modeDesc.textContent = cfg.desc;
-    mainLabel.textContent = cfg.label;
-    samplesBar.textContent = "";
-
-    const isDebate = mode === "debate";
-    singleWrap.style.display = isDebate ? "none" : "block";
-    debateWrap.classList.toggle("active", isDebate);
-
-    for (const s of cfg.samples) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "sample-btn";
-      b.textContent = s.title;
-      b.onclick = () => {
-        if (isDebate) {
-          candA.value = s.a;
-          candB.value = s.b;
-          expectFact.value = s.expect || "";
-        } else {
-          mainInput.value = s.text;
-        }
-        runCurrentCheck();
-      };
-      samplesBar.appendChild(b);
-    }
-
-    const first = cfg.samples[0];
-    if (isDebate) {
-      candA.value = first.a;
-      candB.value = first.b;
-      expectFact.value = first.expect || "";
-    } else {
-      mainInput.value = first.text;
-    }
-    runCurrentCheck();
-  }
-
-  for (const btn of document.querySelectorAll(".tab-btn")) {
-    btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
-  }
-  runBtn.addEventListener("click", runCurrentCheck);
-  mainInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-      e.preventDefault();
-      runCurrentCheck();
-    }
+  checkInput.addEventListener("input", () => {
+    setActiveChip("");
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(render, 120);
   });
-  shareBtn.addEventListener("click", () => {
-    shareBtn.textContent = "Copied!";
-    setTimeout(() => { shareBtn.textContent = "Copy proof to share"; }, 1800);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastShareText).catch(() => {});
+
+  checkBtn.addEventListener("click", () => {
+    clearTimeout(debounceTimer);
+    render();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    clearTimeout(debounceTimer);
+    setActiveChip("");
+    checkInput.value = "";
+    render();
+    checkInput.focus();
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    if (!currentSummary) return;
+    try {
+      await navigator.clipboard.writeText(currentSummary);
+      copyBtn.textContent = "Copied";
+      setTimeout(() => { copyBtn.textContent = "Copy summary"; }, 1800);
+    } catch {
+      copyBtn.textContent = "Select & copy";
+      setTimeout(() => { copyBtn.textContent = "Copy summary"; }, 1800);
     }
   });
 
-  if (window.location.protocol === "file:" || (!window.location.hostname.includes("127.0.0.1") && window.location.hostname !== "localhost")) {
-    const macLink = document.getElementById("macFrontdoorLink");
-    if (macLink) macLink.style.display = "none";
-  }
-
-  setMode("bs");
+  // Preload first everyday example immediately so the page is self-explanatory on arrival
+  checkInput.value = EXAMPLES.scam;
+  setActiveChip("scam");
+  render();
 })();
 </script>
 </body>
