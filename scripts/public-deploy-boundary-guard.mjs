@@ -18,6 +18,7 @@ const allowedPublicEntries = [
   "public/robots.txt",
   "public/samantha/",
   "public/sitemap.xml",
+  "public/try/",
   "public/videos/",
 ];
 
