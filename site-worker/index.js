@@ -41,33 +41,78 @@ function isAppShellRoute(pathname) {
   return !pathname.startsWith("/app/assets/");
 }
 
+const APP_CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://gateway.activemirror.ai https://*.activemirror.ai",
+  "connect-src 'self' https://gateway.activemirror.ai https://*.activemirror.ai https://cloudflareinsights.com https://static.cloudflareinsights.com https://storage.googleapis.com https://huggingface.co https://*.hf.co",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "media-src 'self' blob: data: https://*.activemirror.ai",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const STATIC_HTML_CSP = APP_CSP.replace(
+  "script-src 'self' https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+);
+
+function withSecurityHeaders(response, { isAppShell = false } = {}) {
+  const headers = new Headers(response.headers);
+  headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=(), payment=(), usb=()");
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  const ctype = (headers.get("Content-Type") || "").toLowerCase();
+  if (isAppShell || ctype.includes("text/html")) {
+    headers.set("Content-Security-Policy", isAppShell ? APP_CSP : STATIC_HTML_CSP);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.hostname === "www.activemirror.ai") {
       url.hostname = "activemirror.ai";
-      return Response.redirect(url.toString(), 308);
+      return withSecurityHeaders(Response.redirect(url.toString(), 308));
     }
 
     if (url.pathname === "/samantha") {
       url.pathname = "/samantha/";
-      return Response.redirect(url.toString(), 308);
+      return withSecurityHeaders(Response.redirect(url.toString(), 308));
     }
 
     if (url.pathname === "/samantha/api/payments" || url.pathname.startsWith("/samantha/api/payments/")) {
-      return handleSamanthaPayments(request, env);
+      return withSecurityHeaders(await handleSamanthaPayments(request, env));
     }
 
     if (isAppShellRoute(url.pathname)) {
-      return new Response(APP_SHELL_HTML, {
-        headers: {
-          "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store, max-age=0, must-revalidate",
-        },
-      });
+      return withSecurityHeaders(
+        new Response(APP_SHELL_HTML, {
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store, max-age=0, must-revalidate",
+          },
+        }),
+        { isAppShell: true },
+      );
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResp = await env.ASSETS.fetch(request);
+    return withSecurityHeaders(assetResp, { isAppShell: false });
   },
 };
